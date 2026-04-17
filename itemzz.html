@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Itemzz – Best Deals, Best Products</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f5f0;
+  --white:#ffffff;
+  --dark:#111118;
+  --mid:#444450;
+  --light:#aaaabc;
+  --accent:#2563eb;
+  --accent-light:#eff4ff;
+  --accent-dark:#1a49c4;
+  --green:#16a34a;
+  --red:#dc2626;
+  --yellow:#f59e0b;
+  --border:#e2e2e8;
+  --radius:14px;
+  --shadow:0 2px 16px rgba(0,0,0,.07);
+  --shadow-lg:0 8px 40px rgba(0,0,0,.13);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--dark);overflow-x:hidden}
+
+/* ─── PAGES ─── */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* ─── NAV ─── */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(245,245,240,.92);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5vw;height:64px;
+}
+.logo{font-family:'Syne',sans-serif;font-size:1.7rem;font-weight:800;color:var(--dark);cursor:pointer;text-decoration:none}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:1.5rem}
+.nav-links a{text-decoration:none;color:var(--mid);font-weight:600;font-size:.9rem;transition:color .2s}
+.nav-links a:hover{color:var(--dark)}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.3rem;border-radius:9px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.88rem;cursor:pointer;border:none;transition:all .2s;text-decoration:none}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark);transform:translateY(-1px);box-shadow:0 4px 16px rgba(37,99,235,.35)}
+.btn-outline{background:transparent;color:var(--dark);border:1.5px solid var(--border)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-danger:hover{background:#b91c1c}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:#15803d}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;cursor:pointer}
+
+/* ─── MODAL ─── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);z-index:999;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--white);border-radius:20px;padding:2.5rem;width:100%;max-width:440px;box-shadow:var(--shadow-lg);animation:popIn .25s ease}
+@keyframes popIn{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:scale(1)}}
+.modal h2{font-family:'Syne',sans-serif;font-size:1.6rem;margin-bottom:.3rem}
+.modal p.sub{color:var(--light);font-size:.88rem;margin-bottom:1.8rem}
+.field{margin-bottom:1.1rem}
+.field label{display:block;font-size:.82rem;font-weight:700;color:var(--mid);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.5px}
+.field input{width:100%;padding:.78rem 1rem;border:1.5px solid var(--border);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.95rem;color:var(--dark);background:var(--bg);outline:none;transition:border-color .2s}
+.field input:focus{border-color:var(--accent);background:#fff}
+.modal-footer{margin-top:1.5rem;display:flex;flex-direction:column;gap:.8rem}
+.modal-switch{font-size:.85rem;color:var(--mid);text-align:center}
+.modal-switch span{color:var(--accent);cursor:pointer;font-weight:700}
+.modal-close{position:absolute;top:1.2rem;right:1.4rem;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--light)}
+.error-msg{color:var(--red);font-size:.82rem;margin-top:.4rem;display:none}
+
+/* ─── HERO ─── */
+.hero{
+  padding:90px 5vw 70px;
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+  max-width:1200px;margin:0 auto;
+}
+.hero-text h1{font-family:'Syne',sans-serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:800;line-height:1.1;margin-bottom:1.2rem}
+.hero-text h1 span{color:var(--accent)}
+.hero-text p{color:var(--mid);font-size:1.05rem;line-height:1.7;margin-bottom:2rem;max-width:460px}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-visual{
+  background:var(--white);border-radius:24px;
+  padding:2rem;box-shadow:var(--shadow-lg);
+  border:1px solid var(--border);
+}
+.mini-products{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.mini-card{background:var(--bg);border-radius:12px;padding:1rem;text-align:center}
+.mini-card .emoji{font-size:2.2rem;margin-bottom:.5rem}
+.mini-card .mp-name{font-size:.78rem;font-weight:700;color:var(--dark)}
+.mini-card .mp-price{font-size:.82rem;color:var(--accent);font-weight:800;margin-top:.2rem}
+.hero-tag{background:var(--accent-light);color:var(--accent);font-size:.75rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:.3rem .8rem;border-radius:999px;display:inline-block;margin-bottom:1rem}
+.stats-row{display:flex;gap:2rem;margin-top:2rem;flex-wrap:wrap}
+.stat .n{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--dark)}
+.stat .l{font-size:.78rem;color:var(--light);text-transform:uppercase;letter-spacing:.5px}
+
+/* ─── SECTION ─── */
+.section{padding:70px 5vw;max-width:1200px;margin:0 auto}
+.section-full{padding:70px 5vw;background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.section-full .inner{max-width:1200px;margin:0 auto}
+.sec-label{font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
+.sec-title{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,3.5vw,2.6rem);font-weight:800;margin-bottom:.5rem}
+.sec-sub{color:var(--mid);font-size:.95rem;max-width:480px;line-height:1.65;margin-bottom:2.5rem}
+
+/* ─── PRODUCTS GRID ─── */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.4rem}
+.product-card{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;transition:transform .25s,box-shadow .25s;
+}
+.product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.product-img-wrap{
+  position:relative;height:190px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:4.5rem;overflow:hidden;
+  background:#f0f0f8;
+}
+.product-img-wrap img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.badge{position:absolute;top:10px;left:10px;font-size:.68rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:.22rem .65rem;border-radius:6px}
+.badge-hot{background:#fee2e2;color:var(--red)}
+.badge-new{background:#dcfce7;color:var(--green)}
+.badge-sale{background:#fef3c7;color:#92400e}
+.product-body{padding:1.2rem}
+.product-cat{font-size:.7rem;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:.35rem}
+.product-name{font-weight:700;font-size:.98rem;line-height:1.3;margin-bottom:.4rem}
+.product-desc{font-size:.82rem;color:var(--mid);line-height:1.5;margin-bottom:1rem}
+.product-footer{display:flex;align-items:center;justify-content:space-between}
+.price-wrap .price{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--dark)}
+.price-wrap .old{font-size:.8rem;color:var(--light);text-decoration:line-through;margin-left:.3rem}
+.stars{font-size:.78rem;color:var(--yellow)}
+.btn-deal{background:var(--accent);color:#fff;padding:.5rem 1.1rem;border-radius:8px;font-weight:700;font-size:.82rem;text-decoration:none;transition:background .2s}
+.btn-deal:hover{background:var(--accent-dark)}
+
+/* ─── NICHES ─── */
+.niches-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem}
+.niche-pill{
+  background:var(--white);border:1.5px solid var(--border);border-radius:12px;
+  padding:1.4rem 1rem;text-align:center;cursor:pointer;
+  transition:all .2s;text-decoration:none;color:inherit;display:block;
+}
+.niche-pill:hover{border-color:var(--accent);background:var(--accent-light);transform:translateY(-3px)}
+.niche-pill .ico{font-size:2rem;margin-bottom:.5rem}
+.niche-pill .nl{font-size:.85rem;font-weight:700}
+
+/* ─── WHY ─── */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem}
+.why-card{background:var(--bg);border-radius:var(--radius);padding:1.8rem;border:1px solid var(--border)}
+.why-card .wi{font-size:1.8rem;margin-bottom:.8rem}
+.why-card h3{font-weight:800;font-size:.95rem;margin-bottom:.4rem}
+.why-card p{font-size:.83rem;color:var(--mid);line-height:1.6}
+
+/* ─── NEWSLETTER ─── */
+.newsletter-box{
+  background:var(--accent);border-radius:20px;padding:3rem;
+  display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;
+}
+.newsletter-box h2{font-family:'Syne',sans-serif;font-size:1.8rem;color:#fff;max-width:340px}
+.newsletter-box p{color:rgba(255,255,255,.75);font-size:.9rem;margin-top:.4rem}
+.nl-form{display:flex;gap:.7rem;flex-wrap:wrap}
+.nl-form input{padding:.8rem 1.1rem;border-radius:9px;border:none;font-family:'DM Sans',sans-serif;font-size:.9rem;width:240px;outline:none}
+.nl-form button{background:#fff;color:var(--accent);padding:.8rem 1.4rem;border-radius:9px;font-family:'DM Sans',sans-serif;font-weight:800;font-size:.9rem;border:none;cursor:pointer;transition:transform .2s}
+.nl-form button:hover{transform:scale(1.04)}
+
+/* ─── FOOTER ─── */
+footer{background:var(--dark);padding:60px 5vw 30px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;max-width:1200px;margin:0 auto 2rem}
+.footer-brand .logo{color:#fff}
+.footer-brand p{font-size:.85rem;color:#888;line-height:1.7;margin-top:.7rem;max-width:260px}
+.disclaimer{font-size:.72rem;color:#666;margin-top:.6rem}
+.fc h4{font-size:.85rem;font-weight:800;color:#fff;margin-bottom:1rem;letter-spacing:.5px}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.fc ul a{text-decoration:none;color:#888;font-size:.84rem;transition:color .2s}
+.fc ul a:hover{color:#fff}
+.footer-bottom{border-top:1px solid #222;padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem;max-width:1200px;margin:0 auto}
+.footer-bottom p{font-size:.8rem;color:#666}
+
+/* ─── DASHBOARD ─── */
+.dash-layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 64px)}
+.sidebar{background:var(--white);border-right:1px solid var(--border);padding:2rem 1.2rem;display:flex;flex-direction:column;gap:.4rem}
+.sidebar-item{display:flex;align-items:center;gap:.8rem;padding:.75rem 1rem;border-radius:10px;cursor:pointer;font-weight:600;font-size:.9rem;color:var(--mid);transition:all .2s;border:none;background:none;width:100%;text-align:left}
+.sidebar-item:hover{background:var(--bg);color:var(--dark)}
+.sidebar-item.active{background:var(--accent-light);color:var(--accent)}
+.sidebar-item .si{font-size:1.1rem}
+.dash-main{padding:2.5rem 3rem;background:var(--bg)}
+.dash-header{margin-bottom:2rem}
+.dash-header h1{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800}
+.dash-header p{color:var(--mid);font-size:.9rem;margin-top:.3rem}
+.dash-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.2rem;margin-bottom:2rem}
+.dash-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem}
+.dash-card .dc-label{font-size:.75rem;font-weight:700;color:var(--light);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.5rem}
+.dash-card .dc-val{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800}
+.dash-card .dc-sub{font-size:.78rem;color:var(--green);margin-top:.2rem}
+
+/* Product editor */
+.prod-editor{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin-bottom:1.5rem}
+.prod-editor h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;margin-bottom:1.4rem;display:flex;justify-content:space-between;align-items:center}
+.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.editor-grid .field{margin-bottom:0}
+.editor-grid .field.full{grid-column:1/-1}
+.field select{width:100%;padding:.78rem 1rem;border:1.5px solid var(--border);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.95rem;color:var(--dark);background:var(--bg);outline:none;transition:border-color .2s;appearance:none}
+.field select:focus{border-color:var(--accent);background:#fff}
+.badge-preview{display:inline-block;padding:.25rem .65rem;border-radius:6px;font-size:.7rem;font-weight:800;text-transform:uppercase}
+.prod-list-item{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.2rem 1.5rem;display:flex;align-items:center;gap:1.2rem;margin-bottom:.8rem;
+}
+.pli-icon{font-size:2rem;width:48px;text-align:center}
+.pli-img{width:48px;height:48px;border-radius:8px;object-fit:cover}
+.pli-info{flex:1}
+.pli-name{font-weight:700;font-size:.95rem}
+.pli-cat{font-size:.75rem;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.pli-price{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:var(--dark);white-space:nowrap}
+.pli-actions{display:flex;gap:.6rem}
+.btn-sm{padding:.4rem .9rem;font-size:.78rem;border-radius:7px}
+.empty-state{text-align:center;padding:3rem;color:var(--light)}
+.empty-state .es-ico{font-size:3rem;margin-bottom:1rem}
+.empty-state p{font-size:.9rem}
+
+/* ─── TOAST ─── */
+.toast{
+  position:fixed;bottom:2rem;right:2rem;z-index:9999;
+  background:var(--dark);color:#fff;padding:1rem 1.5rem;
+  border-radius:12px;font-weight:600;font-size:.9rem;
+  box-shadow:var(--shadow-lg);transform:translateY(100px);opacity:0;
+  transition:all .35s ease;pointer-events:none;
+}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{background:var(--green)}
+.toast.error{background:var(--red)}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .55s ease both}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{display:none}
+  .dash-layout{grid-template-columns:1fr}
+  .sidebar{flex-direction:row;overflow-x:auto;border-right:none;border-bottom:1px solid var(--border)}
+  .dash-main{padding:1.5rem}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .editor-grid{grid-template-columns:1fr}
+  .editor-grid .field.full{grid-column:1}
+}
+@media(max-width:600px){
+  nav ul{display:none}
+  .footer-grid{grid-template-columns:1fr}
+  .newsletter-box{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <h2>Welcome back 👋</h2>
+    <p class="sub">Sign in to manage your Itemzz store</p>
+    <div class="field"><label>Email</label><input type="email" id="loginEmail" placeholder="you@email.com"/></div>
+    <div class="field"><label>Password</label><input type="password" id="loginPass" placeholder="••••••••"/></div>
+    <div class="error-msg" id="loginErr">Wrong email or password.</div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:.85rem" onclick="doLogin()">Sign In</button>
+      <div class="modal-switch">No account? <span onclick="switchModal('loginModal','signupModal')">Create one →</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div class="modal-overlay" id="signupModal">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" onclick="closeModal('signupModal')">✕</button>
+    <h2>Create Account 🚀</h2>
+    <p class="sub">Start earning with your affiliate store</p>
+    <div class="field"><label>Your Name</label><input type="text" id="signupName" placeholder="Jane Smith"/></div>
+    <div class="field"><label>Email</label><input type="email" id="signupEmail" placeholder="you@email.com"/></div>
+    <div class="field"><label>Password</label><input type="password" id="signupPass" placeholder="Min. 6 characters"/></div>
+    <div class="error-msg" id="signupErr">Please fill all fields correctly.</div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:.85rem" onclick="doSignup()">Create Account</button>
+      <div class="modal-switch">Already have one? <span onclick="switchModal('signupModal','loginModal')">Sign in →</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD PRODUCT MODAL -->
+<div class="modal-overlay" id="addProductModal">
+  <div class="modal" style="position:relative;max-width:560px">
+    <button class="modal-close" onclick="closeModal('addProductModal')">✕</button>
+    <h2>Add Product</h2>
+    <p class="sub">Fill in the details — paste your affiliate link to earn commissions</p>
+    <div class="editor-grid">
+      <div class="field full"><label>Product Name</label><input type="text" id="ap-name" placeholder="e.g. Sony WH-1000XM5 Headphones"/></div>
+      <div class="field full"><label>Description</label><input type="text" id="ap-desc" placeholder="Short description of the product"/></div>
+      <div class="field"><label>Price (e.g. $49)</label><input type="text" id="ap-price" placeholder="$49"/></div>
+      <div class="field"><label>Old Price (optional)</label><input type="text" id="ap-oldprice" placeholder="$99"/></div>
+      <div class="field"><label>Category</label>
+        <select id="ap-cat">
+          <option>Tech & Gadgets</option>
+          <option>Health & Fitness</option>
+          <option>Fashion & Style</option>
+          <option>Home & Living</option>
+          <option>Gaming</option>
+          <option>Travel</option>
+          <option>Beauty & Skincare</option>
+          <option>Food & Kitchen</option>
+        </select>
+      </div>
+      <div class="field"><label>Badge</label>
+        <select id="ap-badge">
+          <option value="">None</option>
+          <option value="hot">🔥 HOT</option>
+          <option value="new">✨ NEW</option>
+          <option value="sale">💰 SALE</option>
+        </select>
+      </div>
+      <div class="field"><label>Emoji Icon (if no image)</label><input type="text" id="ap-emoji" placeholder="🎧"/></div>
+      <div class="field"><label>Image URL (optional)</label><input type="text" id="ap-img" placeholder="https://..."/></div>
+      <div class="field full"><label>⭐ Your Affiliate Link (the link that earns you money)</label><input type="text" id="ap-link" placeholder="https://amazon.com/dp/...?tag=yourID"/></div>
+      <div class="field full"><label>Star Rating (1-5)</label><input type="number" id="ap-stars" placeholder="5" min="1" max="5"/></div>
+      <div class="field full"><label>Review Count (e.g. 1.2k)</label><input type="text" id="ap-reviews" placeholder="1.2k"/></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:.85rem" onclick="saveProduct()">Save Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a class="logo" onclick="showPage('home')">Item<span>zz</span></a>
+  <div class="nav-links" id="navLinks">
+    <a onclick="scrollToSection('niches')" style="cursor:pointer">Niches</a>
+    <a onclick="scrollToSection('deals')" style="cursor:pointer">Deals</a>
+    <a onclick="scrollToSection('why')" style="cursor:pointer">Why Us</a>
+    <span id="navAuth"></span>
+  </div>
+</nav>
+
+<!-- ═══ HOME PAGE ═══ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <div class="hero fade-up">
+    <div class="hero-text">
+      <div class="hero-tag">🔥 Top Deals Daily</div>
+      <h1>Shop Smarter.<br>Save <span>More.</span><br>Every Day.</h1>
+      <p>Itemzz finds the best products across every major niche — curated, vetted, and linked directly to the best prices online.</p>
+      <div class="hero-btns">
+        <a onclick="scrollToSection('deals')" class="btn btn-primary" style="cursor:pointer">Browse Deals</a>
+        <a onclick="openModal('signupModal')" class="btn btn-outline" style="cursor:pointer">Start for Free</a>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><div class="n" id="heroProductCount">0</div><div class="l">Products</div></div>
+        <div class="stat"><div class="n">12K+</div><div class="l">Shoppers</div></div>
+        <div class="stat"><div class="n">Up to 70%</div><div class="l">Savings</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <p style="font-size:.75rem;font-weight:700;color:var(--light);text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem">Featured Today</p>
+      <div class="mini-products">
+        <div class="mini-card"><div class="emoji">🎧</div><div class="mp-name">ANC Headphones</div><div class="mp-price">$89</div></div>
+        <div class="mini-card"><div class="emoji">💪</div><div class="mp-name">Fitness Bands</div><div class="mp-price">$29</div></div>
+        <div class="mini-card"><div class="emoji">🎮</div><div class="mp-name">Gaming Controller</div><div class="mp-price">$45</div></div>
+        <div class="mini-card"><div class="emoji">💄</div><div class="mp-name">Vitamin C Serum</div><div class="mp-price">$22</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NICHES -->
+  <div class="section-full" id="niches">
+    <div class="inner">
+      <div class="sec-label">Browse by Category</div>
+      <div class="sec-title">Every Niche. Best Picks.</div>
+      <div class="niches-grid">
+        <a class="niche-pill" onclick="scrollToSection('deals')"><div class="ico">💻</div><div class="nl">Tech & Gadgets</div></a>
+        <a class="niche-pill" onclick="scrollToSection('deals')"><div class="ico">💪</div><div class="nl">Health & Fitness</div></a>
+        <a class="niche-pill" onclick="scrollToSection('deals')"><div class="ico">👗</div><div class="nl">Fashion & Style</div></a>
+        <a class="niche-pill" onclick="scrollToSection('deals')"><div class="ico">🏠</div><div class="nl">Home & Living</div></a>
+        <a class="niche-pill" onclick="scrollToSection('deals')"><div class="ico">🎮</div><div class="nl">Gaming</div></a>
+        <a class="niche-pill" onclick="scrollToSection('deals')"><div class="ico">✈️</div><div class="nl">Travel</div></a>
+        <a class="niche-pill" onclick="scrollToSection('deals')"><div class="ico">💄</div><div class="nl">Beauty</div></a>
+        <a class="niche-pill" onclick="scrollToSection('deals')"><div class="ico">🍽️</div><div class="nl">Food & Kitchen</div></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEALS -->
+  <div class="section" id="deals">
+    <div class="sec-label">Hand-Picked</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:2rem">
+      <div class="sec-title">Featured Deals</div>
+    </div>
+    <div class="products-grid" id="publicProductsGrid">
+      <!-- Loaded by JS -->
+    </div>
+  </div>
+
+  <!-- WHY -->
+  <div class="section-full" id="why">
+    <div class="inner">
+      <div class="sec-label">Why Itemzz</div>
+      <div class="sec-title">We Find It. You Save.</div>
+      <p class="sec-sub">Every product is researched and linked to the best affiliate prices.</p>
+      <div class="why-grid">
+        <div class="why-card"><div class="wi">🔍</div><h3>Fully Vetted</h3><p>Every product researched and reviewed before recommendation.</p></div>
+        <div class="why-card"><div class="wi">💸</div><h3>Best Prices</h3><p>We track prices across platforms so you never overpay.</p></div>
+        <div class="why-card"><div class="wi">⚡</div><h3>Daily Updates</h3><p>Fresh deals added daily across all niches.</p></div>
+        <div class="why-card"><div class="wi">🤝</div><h3>Honest Picks</h3><p>We earn a small commission — but opinions are always unbiased.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div class="section">
+    <div class="newsletter-box">
+      <div><h2>Get Deals Before Everyone Else</h2><p style="color:rgba(255,255,255,.75);margin-top:.5rem">No spam. Just the hottest picks in your inbox.</p></div>
+      <div class="nl-form">
+        <input type="email" id="nlEmail" placeholder="your@email.com"/>
+        <button onclick="subscribeNL()">Subscribe 🔥</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Item<span>zz</span></div>
+        <p>Your trusted hub for the best affiliate deals across every niche. Smart picks. Real savings.</p>
+        <p class="disclaimer">* Contains affiliate links. We may earn a commission at no extra cost to you.</p>
+      </div>
+      <div class="fc"><h4>Niches</h4><ul><li><a>Tech & Gadgets</a></li><li><a>Health & Fitness</a></li><li><a>Fashion</a></li><li><a>Gaming</a></li></ul></div>
+      <div class="fc"><h4>Company</h4><ul><li><a>About Us</a></li><li><a>How It Works</a></li><li><a>Blog</a></li><li><a>Contact</a></li></ul></div>
+      <div class="fc"><h4>Legal</h4><ul><li><a>Privacy Policy</a></li><li><a>Terms of Use</a></li><li><a>Affiliate Disclosure</a></li><li><a>Cookie Policy</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Itemzz. All rights reserved.</p><p style="color:var(--accent);font-size:.8rem">Made for deal hunters 🔥</p></div>
+  </footer>
+</div>
+
+<!-- ═══ DASHBOARD PAGE ═══ -->
+<div class="page" id="page-dashboard">
+  <div class="dash-layout">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <button class="sidebar-item active" onclick="showDashTab('overview',this)"><span class="si">📊</span> Overview</button>
+      <button class="sidebar-item" onclick="showDashTab('products',this)"><span class="si">📦</span> My Products</button>
+      <button class="sidebar-item" onclick="showDashTab('add',this)"><span class="si">➕</span> Add Product</button>
+      <button class="sidebar-item" onclick="showDashTab('settings',this)"><span class="si">⚙️</span> Settings</button>
+      <div style="flex:1"></div>
+      <button class="sidebar-item" onclick="showPage('home')" style="color:var(--accent)"><span class="si">🏠</span> View Store</button>
+      <button class="sidebar-item" onclick="doLogout()" style="color:var(--red)"><span class="si">🚪</span> Log Out</button>
+    </div>
+
+    <!-- MAIN -->
+    <div class="dash-main">
+
+      <!-- OVERVIEW TAB -->
+      <div id="tab-overview">
+        <div class="dash-header">
+          <h1>Good to see you, <span id="dashName">there</span>! 👋</h1>
+          <p>Here's your store overview.</p>
+        </div>
+        <div class="dash-cards">
+          <div class="dash-card"><div class="dc-label">Total Products</div><div class="dc-val" id="dc-total">0</div><div class="dc-sub">in your store</div></div>
+          <div class="dash-card"><div class="dc-label">Active Links</div><div class="dc-val" id="dc-links">0</div><div class="dc-sub">affiliate links live</div></div>
+          <div class="dash-card"><div class="dc-label">Store Views</div><div class="dc-val">247</div><div class="dc-sub">↑ 18% this week</div></div>
+          <div class="dash-card"><div class="dc-label">Est. Earnings</div><div class="dc-val">$0</div><div class="dc-sub">from commissions</div></div>
+        </div>
+        <div class="prod-editor">
+          <h3>Quick Start Guide 🚀</h3>
+          <div style="display:flex;flex-direction:column;gap:1rem">
+            <div style="display:flex;align-items:center;gap:1rem;padding:1rem;background:var(--bg);border-radius:10px">
+              <div style="width:32px;height:32px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">1</div>
+              <div><div style="font-weight:700;font-size:.9rem">Sign up for an affiliate program</div><div style="font-size:.82rem;color:var(--mid)">Amazon Associates, ShareASale, ClickBank, or any other program</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;padding:1rem;background:var(--bg);border-radius:10px">
+              <div style="width:32px;height:32px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">2</div>
+              <div><div style="font-weight:700;font-size:.9rem">Copy your affiliate link for a product</div><div style="font-size:.82rem;color:var(--mid)">This link has your unique ID — you earn when people buy through it</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;padding:1rem;background:var(--bg);border-radius:10px">
+              <div style="width:32px;height:32px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">3</div>
+              <div><div style="font-weight:700;font-size:.9rem">Add the product here</div><div style="font-size:.82rem;color:var(--mid)">Paste the product name, price, image, and affiliate link → it appears on your store</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;padding:1rem;background:var(--bg);border-radius:10px">
+              <div style="width:32px;height:32px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">4</div>
+              <div><div style="font-weight:700;font-size:.9rem">Share your store link</div><div style="font-size:.82rem;color:var(--mid)">Post on TikTok, Instagram, or anywhere — every click = potential commission 💸</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCTS TAB -->
+      <div id="tab-products" style="display:none">
+        <div class="dash-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div><h1>My Products</h1><p>Manage everything in your store.</p></div>
+          <button class="btn btn-primary" onclick="showDashTab('add',null);document.querySelectorAll('.sidebar-item').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.sidebar-item')[2].classList.add('active')">+ Add Product</button>
+        </div>
+        <div id="productList"></div>
+      </div>
+
+      <!-- ADD TAB -->
+      <div id="tab-add" style="display:none">
+        <div class="dash-header"><h1>Add a Product</h1><p>Fill in the details. Paste your affiliate link to start earning.</p></div>
+        <div class="prod-editor">
+          <div class="editor-grid">
+            <div class="field full"><label>Product Name *</label><input type="text" id="d-name" placeholder="e.g. Sony WH-1000XM5 Headphones"/></div>
+            <div class="field full"><label>Description *</label><input type="text" id="d-desc" placeholder="Short description shown on the card"/></div>
+            <div class="field"><label>Price * (e.g. $49)</label><input type="text" id="d-price" placeholder="$49"/></div>
+            <div class="field"><label>Old/Crossed Price (optional)</label><input type="text" id="d-oldprice" placeholder="$99"/></div>
+            <div class="field"><label>Category *</label>
+              <select id="d-cat">
+                <option>Tech & Gadgets</option><option>Health & Fitness</option><option>Fashion & Style</option>
+                <option>Home & Living</option><option>Gaming</option><option>Travel</option>
+                <option>Beauty & Skincare</option><option>Food & Kitchen</option>
+              </select>
+            </div>
+            <div class="field"><label>Badge</label>
+              <select id="d-badge"><option value="">None</option><option value="hot">🔥 HOT</option><option value="new">✨ NEW</option><option value="sale">💰 SALE</option></select>
+            </div>
+            <div class="field"><label>Emoji (shown if no image)</label><input type="text" id="d-emoji" placeholder="🎧"/></div>
+            <div class="field"><label>Product Image URL</label><input type="text" id="d-img" placeholder="https://example.com/image.jpg"/></div>
+            <div class="field full"><label>⭐ Affiliate Link * — This is what earns you money!</label><input type="text" id="d-link" placeholder="https://amazon.com/dp/XXXX?tag=yourAffiliateID"/></div>
+            <div class="field"><label>Star Rating (1-5)</label><input type="number" id="d-stars" placeholder="5" min="1" max="5" value="5"/></div>
+            <div class="field"><label>Review Count</label><input type="text" id="d-reviews" placeholder="1.2k"/></div>
+          </div>
+          <div style="margin-top:1.5rem;display:flex;gap:1rem">
+            <button class="btn btn-primary" onclick="saveDashProduct()">💾 Save Product</button>
+            <button class="btn btn-outline" onclick="clearDashForm()">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS TAB -->
+      <div id="tab-settings" style="display:none">
+        <div class="dash-header"><h1>Settings</h1><p>Manage your account.</p></div>
+        <div class="prod-editor">
+          <h3>Account Info</h3>
+          <div class="editor-grid">
+            <div class="field"><label>Name</label><input type="text" id="set-name" placeholder="Your name"/></div>
+            <div class="field"><label>Email</label><input type="email" id="set-email" placeholder="you@email.com" readonly style="opacity:.6"/></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:1rem" onclick="saveSettings()">Save Changes</button>
+        </div>
+        <div class="prod-editor" style="margin-top:1.5rem">
+          <h3>Danger Zone</h3>
+          <p style="font-size:.85rem;color:var(--mid);margin-bottom:1rem">Delete all your products and reset your store.</p>
+          <button class="btn btn-danger btn-sm" onclick="clearAllProducts()">🗑️ Clear All Products</button>
+        </div>
+      </div>
+
+    </div><!-- /dash-main -->
+  </div>
+</div><!-- /dashboard page -->
+
+<script>
+// ─── STATE ───
+let currentUser = null;
+let products = [];
+
+// ─── SAMPLE PRODUCTS ───
+const sampleProducts = [
+  {id:'s1',name:'ProSound ANC Headphones X7',desc:'40hr battery, industry-leading noise cancellation.',price:'$89',oldPrice:'$199',cat:'Tech & Gadgets',badge:'hot',emoji:'🎧',img:'',link:'#',stars:5,reviews:'2.4k'},
+  {id:'s2',name:'FlexCore Resistance Band Set',desc:'5 resistance levels, full-body workout, portable.',price:'$29',oldPrice:'$59',cat:'Health & Fitness',badge:'new',emoji:'🏋️',img:'',link:'#',stars:4,reviews:'876'},
+  {id:'s3',name:'UrbanStep Pro Sneakers',desc:'Lightweight, breathable, street-ready style.',price:'$64',oldPrice:'$130',cat:'Fashion & Style',badge:'sale',emoji:'👟',img:'',link:'#',stars:5,reviews:'1.1k'},
+  {id:'s4',name:'NexusPlay Wireless Controller',desc:'Ultra-low latency, turbo mode, multi-platform.',price:'$45',oldPrice:'$89',cat:'Gaming',badge:'hot',emoji:'🎮',img:'',link:'#',stars:5,reviews:'3.2k'},
+  {id:'s5',name:'RoamLite Carry-On Spinner',desc:'Hardshell, TSA-approved, 360° wheels.',price:'$79',oldPrice:'$160',cat:'Travel',badge:'new',emoji:'✈️',img:'',link:'#',stars:4,reviews:'652'},
+  {id:'s6',name:'GlowLab Vitamin C Serum',desc:'Brightening, anti-aging formula.',price:'$22',oldPrice:'$50',cat:'Beauty & Skincare',badge:'sale',emoji:'💄',img:'',link:'#',stars:5,reviews:'4.5k'},
+];
+
+// ─── INIT ───
+function init(){
+  const saved = localStorage.getItem('itemzz_user');
+  if(saved) currentUser = JSON.parse(saved);
+  loadProducts();
+  renderNav();
+  renderPublicGrid();
+  updateHeroCount();
+}
+
+function loadProducts(){
+  const saved = localStorage.getItem('itemzz_products');
+  products = saved ? JSON.parse(saved) : [];
+}
+
+function saveProducts(){
+  localStorage.setItem('itemzz_products',JSON.stringify(products));
+  renderPublicGrid();
+  updateHeroCount();
+}
+
+function updateHeroCount(){
+  const total = sampleProducts.length + products.length;
+  document.getElementById('heroProductCount').textContent = total + '+';
+}
+
+// ─── NAV ───
+function renderNav(){
+  const el = document.getElementById('navAuth');
+  if(currentUser){
+    const init = currentUser.name ? currentUser.name[0].toUpperCase() : 'U';
+    el.innerHTML = `<div class="avatar" onclick="showPage('dashboard')" title="Dashboard">${init}</div>`;
+  } else {
+    el.innerHTML = `<button class="btn btn-outline btn-sm" onclick="openModal('loginModal')" style="margin-right:.5rem">Log In</button><button class="btn btn-primary btn-sm" onclick="openModal('signupModal')">Sign Up</button>`;
+  }
+}
+
+// ─── PAGES ───
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  window.scrollTo(0,0);
+  if(name==='dashboard'&&currentUser) loadDashboard();
+  if(name==='dashboard'&&!currentUser){ showPage('home'); openModal('loginModal'); }
+}
+
+function scrollToSection(id){
+  if(!document.getElementById('page-home').classList.contains('active')) showPage('home');
+  setTimeout(()=>{ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth'}); },100);
+}
+
+// ─── MODALS ───
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function switchModal(from,to){ closeModal(from); openModal(to); }
+document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{ if(e.target===o) o.classList.remove('open'); }));
+
+// ─── AUTH ───
+function doSignup(){
+  const name=document.getElementById('signupName').value.trim();
+  const email=document.getElementById('signupEmail').value.trim();
+  const pass=document.getElementById('signupPass').value;
+  const err=document.getElementById('signupErr');
+  if(!name||!email||pass.length<6){ err.style.display='block'; return; }
+  err.style.display='none';
+  const users = JSON.parse(localStorage.getItem('itemzz_users')||'[]');
+  if(users.find(u=>u.email===email)){ err.textContent='Email already registered.'; err.style.display='block'; return; }
+  const user={name,email,pass};
+  users.push(user);
+  localStorage.setItem('itemzz_users',JSON.stringify(users));
+  currentUser=user;
+  localStorage.setItem('itemzz_user',JSON.stringify(user));
+  closeModal('signupModal');
+  renderNav();
+  showToast('Account created! Welcome to Itemzz 🎉','success');
+  document.getElementById('signupName').value='';
+  document.getElementById('signupEmail').value='';
+  document.getElementById('signupPass').value='';
+}
+
+function doLogin(){
+  const email=document.getElementById('loginEmail').value.trim();
+  const pass=document.getElementById('loginPass').value;
+  const err=document.getElementById('loginErr');
+  const users = JSON.parse(localStorage.getItem('itemzz_users')||'[]');
+  const user=users.find(u=>u.email===email&&u.pass===pass);
+  if(!user){ err.style.display='block'; return; }
+  err.style.display='none';
+  currentUser=user;
+  localStorage.setItem('itemzz_user',JSON.stringify(user));
+  closeModal('loginModal');
+  renderNav();
+  showToast('Welcome back, '+user.name+'! 👋','success');
+  document.getElementById('loginEmail').value='';
+  document.getElementById('loginPass').value='';
+}
+
+function doLogout(){
+  currentUser=null;
+  localStorage.removeItem('itemzz_user');
+  renderNav();
+  showPage('home');
+  showToast('Logged out successfully.','');
+}
+
+// ─── DASHBOARD ───
+function loadDashboard(){
+  document.getElementById('dashName').textContent = currentUser.name || 'there';
+  document.getElementById('set-name').value = currentUser.name || '';
+  document.getElementById('set-email').value = currentUser.email || '';
+  renderProductList();
+  updateDashCards();
+}
+
+function showDashTab(tab,btn){
+  ['overview','products','add','settings'].forEach(t=>{
+    document.getElementById('tab-'+t).style.display = t===tab ? 'block' : 'none';
+  });
+  if(btn){ document.querySelectorAll('.sidebar-item').forEach(s=>s.classList.remove('active')); btn.classList.add('active'); }
+  if(tab==='products') renderProductList();
+}
+
+function updateDashCards(){
+  document.getElementById('dc-total').textContent = products.length;
+  document.getElementById('dc-links').textContent = products.filter(p=>p.link&&p.link!=='#'&&p.link!=='').length;
+}
+
+// ─── PRODUCTS ───
+function saveDashProduct(){
+  const name=document.getElementById('d-name').value.trim();
+  const price=document.getElementById('d-price').value.trim();
+  const link=document.getElementById('d-link').value.trim();
+  if(!name||!price||!link){ showToast('Please fill Name, Price, and Affiliate Link.','error'); return; }
+  const p={
+    id:'p'+Date.now(),
+    name, desc:document.getElementById('d-desc').value.trim(),
+    price, oldPrice:document.getElementById('d-oldprice').value.trim(),
+    cat:document.getElementById('d-cat').value,
+    badge:document.getElementById('d-badge').value,
+    emoji:document.getElementById('d-emoji').value||'🛒',
+    img:document.getElementById('d-img').value.trim(),
+    link, stars:parseInt(document.getElementById('d-stars').value)||5,
+    reviews:document.getElementById('d-reviews').value.trim()||'0'
+  };
+  products.push(p);
+  saveProducts();
+  updateDashCards();
+  showToast('Product added! It\'s now live on your store ✅','success');
+  clearDashForm();
+  showDashTab('products',null);
+  document.querySelectorAll('.sidebar-item').forEach((s,i)=>{ if(i===1) s.classList.add('active'); else s.classList.remove('active'); });
+  renderProductList();
+}
+
+function clearDashForm(){
+  ['d-name','d-desc','d-price','d-oldprice','d-emoji','d-img','d-link','d-reviews'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.value='';
+  });
+  document.getElementById('d-stars').value='5';
+}
+
+function deleteProduct(id){
+  products=products.filter(p=>p.id!==id);
+  saveProducts(); updateDashCards(); renderProductList();
+  showToast('Product removed.','');
+}
+
+function clearAllProducts(){
+  if(!confirm('Delete ALL your products?')) return;
+  products=[];
+  saveProducts(); updateDashCards(); renderProductList();
+  showToast('All products cleared.','');
+}
+
+function renderProductList(){
+  const el=document.getElementById('productList');
+  if(!el) return;
+  if(products.length===0){
+    el.innerHTML=`<div class="empty-state"><div class="es-ico">📦</div><p>No products yet. Add your first one!</p><button class="btn btn-primary" style="margin-top:1rem" onclick="showDashTab('add',null)">+ Add Product</button></div>`;
+    return;
+  }
+  el.innerHTML=products.map(p=>`
+    <div class="prod-list-item">
+      ${p.img ? `<img class="pli-img" src="${p.img}" onerror="this.style.display='none'"/>` : `<div class="pli-icon">${p.emoji||'🛒'}</div>`}
+      <div class="pli-info">
+        <div class="pli-name">${p.name}</div>
+        <div class="pli-cat">${p.cat}</div>
+        ${p.link&&p.link!=='#'?'<div style="font-size:.75rem;color:var(--green);margin-top:.2rem">✅ Affiliate link active</div>':'<div style="font-size:.75rem;color:var(--red);margin-top:.2rem">⚠️ No affiliate link</div>'}
+      </div>
+      <div class="pli-price">${p.price}</div>
+      <div class="pli-actions">
+        <a href="${p.link}" target="_blank" class="btn btn-outline btn-sm">Preview</a>
+        <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">Delete</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─── PUBLIC GRID ───
+function renderPublicGrid(){
+  const el=document.getElementById('publicProductsGrid');
+  if(!el) return;
+  const all=[...sampleProducts,...products];
+  if(all.length===0){ el.innerHTML='<p style="color:var(--light);font-size:.9rem">No products yet. Add some in the dashboard!</p>'; return; }
+  el.innerHTML=all.map(p=>productCardHTML(p)).join('');
+}
+
+function starsHTML(n){
+  return '★'.repeat(Math.min(5,n||5))+'☆'.repeat(Math.max(0,5-(n||5)));
+}
+function badgeHTML(b){
+  if(!b) return '';
+  const map={hot:`<span class="badge badge-hot">🔥 HOT</span>`,new:`<span class="badge badge-new">✨ NEW</span>`,sale:`<span class="badge badge-sale">💰 SALE</span>`};
+  return map[b]||'';
+}
+function productCardHTML(p){
+  const imgContent = p.img
+    ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0" onerror="this.style.display='none'" /><span style="position:relative;z-index:1">${p.emoji||'🛒'}</span>`
+    : (p.emoji||'🛒');
+  return `
+  <div class="product-card">
+    <div class="product-img-wrap" style="background:#f0f0f8">
+      ${imgContent}
+      ${badgeHTML(p.badge)}
+    </div>
+    <div class="product-body">
+      <div class="product-cat">${p.cat}</div>
+      <div class="product-name">${p.name}</div>
+      <div class="product-desc">${p.desc||''}</div>
+      <div class="product-footer">
+        <div>
+          <span class="price-wrap"><span class="price">${p.price}</span>${p.oldPrice?`<span class="old">${p.oldPrice}</span>`:''}</span>
+          <div class="stars">${starsHTML(p.stars)} <span style="color:var(--light);font-size:.75rem">(${p.reviews||'0'})</span></div>
+        </div>
+        <a href="${p.link||'#'}" target="_blank" class="btn-deal">Get Deal</a>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ─── SETTINGS ───
+function saveSettings(){
+  const name=document.getElementById('set-name').value.trim();
+  if(!name){ showToast('Name cannot be empty.','error'); return; }
+  currentUser.name=name;
+  localStorage.setItem('itemzz_user',JSON.stringify(currentUser));
+  const users=JSON.parse(localStorage.getItem('itemzz_users')||'[]');
+  const idx=users.findIndex(u=>u.email===currentUser.email);
+  if(idx>-1){ users[idx].name=name; localStorage.setItem('itemzz_users',JSON.stringify(users)); }
+  renderNav();
+  document.getElementById('dashName').textContent=name;
+  showToast('Settings saved ✅','success');
+}
+
+// ─── NEWSLETTER ───
+function subscribeNL(){
+  const val=document.getElementById('nlEmail').value;
+  if(!val||!val.includes('@')){ showToast('Please enter a valid email.','error'); return; }
+  document.getElementById('nlEmail').value='';
+  showToast('You\'re subscribed! 🎉','success');
+}
+
+// ─── TOAST ───
+function showToast(msg,type){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast'+(type?' '+type:'');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+// ─── ENTER KEY ───
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.modal-overlay.open').forEach(m=>m.classList.remove('open')); });
+
+init();
+</script>
+</body>
+</html>
